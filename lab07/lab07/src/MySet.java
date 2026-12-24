@@ -28,12 +28,12 @@ public class MySet<E> implements Set<E> {
 
     @Override
     public Object[] toArray() {
-        return new Object[0];
+        return Mapmyset.keySet().toArray();
     }
 
     @Override
     public <T> T[] toArray(T[] a) {
-        return null;
+        return Mapmyset.keySet().toArray(a);
     }
 
     @Override
@@ -104,5 +104,20 @@ public class MySet<E> implements Set<E> {
     @Override
     public void clear() {
         Mapmyset.clear();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o == this || Mapmyset.keySet().equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return Mapmyset.keySet().hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return Mapmyset.keySet().toString();
     }
 }
